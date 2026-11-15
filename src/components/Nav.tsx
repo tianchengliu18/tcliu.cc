@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localePrefixFor } from "@/i18n/routing";
-import { useTheme } from "./ThemeProvider";
+import PullCord from "./PullCord";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -13,7 +13,6 @@ export default function Nav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const params = useParams();
-  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [section, setSection] = useState("intro");
   const currentLocale = (params.locale as string) || "en";
@@ -55,7 +54,7 @@ export default function Nav() {
         </Link>
         <div className="nav-tools">
           <button onClick={switchLocale} aria-label={isZh ? "Switch to English" : "切换为中文"}>{isZh ? "EN" : "中"}</button>
-          <button onClick={toggleTheme} aria-label={isZh ? "切换明暗主题" : "Toggle color theme"}>{theme === "light" ? (isZh ? "夜间" : "Dark") : (isZh ? "日间" : "Light")}</button>
+          <PullCord isZh={isZh} />
         </div>
         <button className="nav-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-expanded={mobileOpen} aria-controls="site-navigation">{mobileOpen ? (isZh ? "关闭" : "Close") : (isZh ? "目录" : "Menu")}</button>
       </div>
