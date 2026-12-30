@@ -119,6 +119,18 @@ dialog::backdrop { background: #10101045; }
   margin-inline: auto;
   padding: clamp(36px, 6vw, 76px) 24px 84px;
 }
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26%;
+  column-gap: 5%;
+}
+.profile-photo {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
 .profile h1 {
   font-size: 40px;
   font-weight: 720;
@@ -180,6 +192,8 @@ dialog::backdrop { background: #10101045; }
   .page-bar .open-drawer { min-height: 44px; }
 }
 @media (max-width: 760px) {
+  .profile { display: block; }
+  .profile-photo { width: 132px; margin-bottom: 18px; }
   .profile h1 { font-size: 33px; }
   .role-line:lang(zh) { word-break: keep-all; }
   .profile-links { gap: 6px 16px; font-size: 14px; }

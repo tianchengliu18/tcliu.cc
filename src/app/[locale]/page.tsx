@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +31,14 @@ function HomeContent({ locale }: { locale: string }) {
       {subscribeAction && <HomeSubscribeModal action={subscribeAction} />}
       <div className="home-doc">
         <header className="profile">
+          <Image
+            className="profile-photo"
+            src="/images/photo.PNG"
+            alt={t("home.name")}
+            width={1027}
+            height={1254}
+            preload
+          />
           <h1>{t("home.name")}</h1>
           <p className="role-line">{t("home.roleLine")}</p>
           <p>{t("home.bio")}</p>
