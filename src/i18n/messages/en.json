@@ -11,7 +11,7 @@
   "home": {
     "name": "Tiancheng LIU",
     "roleLine": "Researcher & Artist · Multimodal Computing, Human-Computer Interaction, and Creative AI",
-    "bio": "Tiancheng studies how AI can infer people’s intentions from their movements and their aesthetic preferences from the choices they make. In his interactive installations, visitors can steer a story by turning a cube, and calligraphers can hear the rhythm of their brushstrokes.",
+    "bio": "Tiancheng’s research spans multimodal feature extraction, object detection, and affective computing. He also explores how personalized recommendation models can account for people’s aesthetic preferences.",
     "metadata": "Tiancheng Liu is a researcher and artist working in multimodal computing, human-computer interaction, and creative AI. Explore his publications, artworks, and CV.",
     "latest": "Latest",
     "viewAll": "View all"
@@ -21,19 +21,19 @@
     "subtitle": "How can AI tell what someone is trying to do, and how can that person guide its response? Tiancheng approaches these questions through multimodal computing, human-computer interaction, and creative AI. To test his ideas, he builds machine learning models and working prototypes, then studies how people use them.",
     "multimodal": {
       "title": "Multimodal Computing",
-      "description": "Tiancheng combines images with motion data to study how people create a work. To understand how viewers respond to it, he connects visual features with their aesthetic judgments.",
+      "description": "He studies how features extracted from images, text, and movement complement one another in models of human emotion and preference.",
       "question": "What can a finished work reveal about the movements that made it?",
       "body": "A line of ink records the path of a brush but leaves its rhythm open to interpretation. For BruSHŪ, Tiancheng fitted a brush with sensors that capture changes in speed and direction. Sound and projections make those changes perceptible as the calligrapher writes. In a separate study of aesthetic preferences, he paired 160 visual features of Chinese calligraphy with ratings and personality measures from 258 viewers."
     },
     "hci": {
       "title": "Human-Computer Interaction",
-      "description": "How much can a person express by turning a cube or moving a bead? Tiancheng designs interfaces that put these familiar gestures to work in storytelling and music.",
+      "description": "Tiancheng explores cross-modal translation, turning human movement and emotion into sound and visual expression.",
       "question": "How can people use familiar gestures to interact with a computer?",
       "body": "In NarraStone, an installation designed by Tiancheng, visitors turn a cube to form Chinese characters. Each choice guides a language model as it continues a story, projected for the next visitor to read and extend. For FinHertip, he and his collaborators worked with a blind musician to design a beaded interface that lets the performer control layers of sound by touch."
     },
     "creativeAI": {
       "title": "Creative AI",
-      "description": "Tiancheng explores how artists can guide generative systems as a poem takes shape in ink or a musical performance becomes a physical object.",
+      "description": "He studies how artists can guide generative AI while retaining creative control.",
       "question": "When AI contributes to a work, how do artists steer the result?",
       "body": "In PoeMotion, Tiancheng explores how the emotional arc of a Chinese poem might guide the movement of a brush. The system generates calligraphic strokes that vary with the tone of the verse. For To Perform/To Live, he and his collaborators turned everyday objects, including an abacus and a fan, into digital instruments. After playing them, the performers worked with AI to give the music a physical form in a 3D print."
     }
