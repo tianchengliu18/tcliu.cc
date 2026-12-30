@@ -76,7 +76,7 @@
   "about": {
     "title": "关于刘天成",
     "storyTitle": "个人简介",
-    "identity": "刘天成是研究者与艺术家，现为香港科技大学（广州）伍楷舜教授课题组的博士后研究员。他的研究方向为多模态计算、人机交互与 Creative AI。",
+    "identity": "刘天成是研究者与艺术家，现为香港科技大学（广州）<professor>伍楷舜教授</professor>课题组的博士后研究员。他的研究方向为多模态计算、人机交互与 Creative AI。",
     "doctorate": "在<university>香港科技大学（广州）</university>，刘天成师从<supervisor>张康</supervisor>教授，副导师为<cosupervisor>梁宸</cosupervisor>。他已通过<program>计算媒体与艺术</program>博士论文答辩，预计于 2027 年 1 月获授学位。2026 年 4 月至 8 月，他在<amsterdam>阿姆斯特丹大学</amsterdam> <lab>MultiX 实验室</lab>担任访问研究员，与 <collaborator>Nanne van Noord</collaborator> 合作开展目标检测研究。",
     "background": "在把机器学习用于艺术研究之前，他曾在广发证券从事量化研究，也曾在中国电信研究院利用实时传感器数据预测交通流量。",
     "practiceTitle": "研究与艺术实践",

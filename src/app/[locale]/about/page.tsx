@@ -73,7 +73,11 @@ function AboutContent({ locale }: { locale: string }) {
               {t("storyTitle")}
             </h2>
             <div className="space-y-4 text-text-secondary leading-relaxed">
-              <p>{t("identity")}</p>
+              <p>
+                {t.rich("identity", {
+                  professor: link("https://kaishun-wu.github.io/"),
+                })}
+              </p>
               <p>
                 {t.rich("doctorate", {
                   university: link("https://www.hkust-gz.edu.cn/"),

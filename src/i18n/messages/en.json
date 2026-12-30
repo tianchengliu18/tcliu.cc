@@ -76,7 +76,7 @@
   "about": {
     "title": "About",
     "storyTitle": "Background",
-    "identity": "Tiancheng Liu is a researcher and artist working in multimodal computing, human-computer interaction, and creative AI. He is a postdoctoral researcher in Professor Kaishun Wu’s group at the Hong Kong University of Science and Technology (Guangzhou).",
+    "identity": "Tiancheng Liu is a researcher and artist working in multimodal computing, human-computer interaction, and creative AI. He is a postdoctoral researcher in <professor>Professor Kaishun Wu</professor>’s group at the Hong Kong University of Science and Technology (Guangzhou).",
     "doctorate": "Tiancheng has defended his Ph.D. thesis in <program>Computational Media and Arts</program> at <university>HKUST (Guangzhou)</university> and expects to receive his degree in January 2027. <supervisor>Kang Zhang</supervisor> supervised his doctoral research, with <cosupervisor>Chen Liang</cosupervisor> as co-supervisor. During a research visit to the <amsterdam>University of Amsterdam</amsterdam>’s <lab>MultiX Lab</lab> from April to August 2026, he worked with <collaborator>Nanne van Noord</collaborator> on object detection.",
     "background": "Before applying machine learning to the study of art, Tiancheng worked in quantitative research at GF Securities and built models to forecast traffic flow from live sensor data at China Telecom Research Institute.",
     "practiceTitle": "Research and artistic practice",
