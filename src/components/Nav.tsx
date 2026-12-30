@@ -1,167 +1,161 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { localePrefixFor } from "@/i18n/routing";
-import PullCord from "./PullCord";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import type { Publication } from "@/content/publications";
+import type { Artwork } from "@/content/artworks";
+import { Icon } from "./Icon";
+import { useTheme } from "./ThemeProvider";
 
-const navItems = [
-  { key: "research", href: "/research", disabled: false },
-  { key: "publications", href: "/publications", disabled: false },
-  { key: "artwork", href: "/artwork", disabled: false },
-  { key: "news", href: "/news", disabled: false },
-  { key: "about", href: "/about", disabled: false },
-  { key: "cv", href: "/cv", disabled: false },
+const pages = ["home", "research", "publications", "artwork", "news", "about", "cv"] as const;
+const links = [
+  { icon: "scholar", label: "Google Scholar", href: "https://scholar.google.com/citations?hl=en&user=lE2gOJsAAAAJ" },
+  { icon: "github", label: "GitHub", href: "https://github.com/tianchengliu18/" },
 ] as const;
 
-export default function Nav() {
+type Props = {
+  papers: Pick<Publication, "title" | "slug" | "venueShort">[];
+  works: Pick<Artwork, "title" | "id">[];
+};
+
+export default function Nav({ papers, works }: Props) {
   const t = useTranslations("nav");
+  const zh = useLocale() === "zh";
   const pathname = usePathname();
-  const params = useParams();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const current = pages.find(key => pathname.split("/")[1] === key) ?? "home";
+  const { theme, toggleTheme } = useTheme();
+  const [collapsed, setCollapsed] = useState(false);
+  const [query, setQuery] = useState("");
+  const search = useRef<HTMLDialogElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const searchLabel = zh ? "搜索" : "Search";
+  const menuLabel = zh ? "菜单" : "Menu";
+  const panelLabel = zh ? "收起菜单" : "Collapse menu";
+  const closeLabel = zh ? "关闭" : "Close";
+  const themeLabel = theme === "light" ? (zh ? "深色模式" : "Dark mode") : (zh ? "浅色模式" : "Light mode");
 
-  const currentLocale = (params.locale as string) || "en";
-  const otherLocale = currentLocale === "en" ? "zh" : "en";
+  function openSearch() {
+    drawer.current?.close();
+    search.current?.showModal();
+    search.current?.querySelector("input")?.focus();
+  }
 
-  const switchLocale = () => {
-    if (typeof window === "undefined") return;
-    // Read the current path straight from the browser, strip whichever
-    // locale prefix it currently carries to get the bare in-locale path,
-    // then re-add the target locale's prefix. localePrefixFor encodes the
-    // dev-vs-production rule (see routing.ts), so this stays correct in both
-    // the dev server and the static-export build.
-    let barePath = window.location.pathname.replace(/^\/(en|zh)(?=\/|$)/, "");
-    if (!barePath) barePath = "/";
-    const prefix = localePrefixFor(otherLocale);
-    window.location.href =
-      barePath === "/" ? `${prefix}/` : `${prefix}${barePath}`;
-  };
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        openSearch();
+      }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
+  function switchLocale() {
+    const path = window.location.pathname.replace(/^\/(en|zh)(?=\/|$)/, "") || "/";
+    window.location.href = localePrefixFor(zh ? "en" : "zh") + path + window.location.search + window.location.hash;
+  }
+
+  const sections = pages.map(key => ({
+    icon: key, title: t(key), href: key === "home" ? "/" : "/" + key, info: "",
+  }));
+  const results = [
+    ...sections,
+    ...works.map(work => ({ icon: "artwork" as const, title: work.title, href: "/artwork/#" + work.id, info: t("artwork") })),
+    ...papers.map(p => ({ icon: "cv" as const, title: p.title, href: "/publications/" + p.slug, info: p.venueShort })),
+  ].filter(item => (item.title + " " + item.info).toLowerCase().includes(query.trim().toLowerCase()));
+
+  function sidebar(mobile: boolean) {
+    return (
+      <nav aria-label={zh ? "主导航" : "Main navigation"} className="page-tree">
+        <div className="workspace">
+          <Link href="/" onClick={() => drawer.current?.close()}>
+            {zh ? "刘天成" : "Tiancheng Liu"}
+          </Link>
+          <button title={mobile ? closeLabel : panelLabel} onClick={() => mobile ? drawer.current?.close() : setCollapsed(true)}>
+            <Icon name={mobile ? "close" : "panel"} />
+          </button>
+        </div>
+        <button className="tree-row" onClick={openSearch}>
+          <Icon name="search" />{searchLabel}{!mobile && <kbd>⌘ K</kbd>}
+        </button>
+        <h2>{zh ? "页面" : "Pages"}</h2>
+        {sections.map(({ icon, title, href }) => (
+          <Link key={href} className="tree-row" href={href}
+            aria-current={current === icon ? "page" : undefined} onClick={() => drawer.current?.close()}>
+            <Icon name={icon} />{title}
+          </Link>
+        ))}
+        <h2>{zh ? "链接" : "Links"}</h2>
+        {links.map(link => (
+          <a key={link.icon} className="tree-row" href={link.href} target="_blank" rel="noopener noreferrer">
+            <Icon name={link.icon} />{link.label}<Icon name="external" size={14} />
+          </a>
+        ))}
+        <Link className="tree-row" href="/#contact" onClick={() => drawer.current?.close()}>
+          <Icon name="mail" />{zh ? "联系" : "Contact"}
+        </Link>
+      </nav>
+    );
+  }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-bg-primary/80 border-b border-border-light">
-      <div className="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-        {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-[1.25rem] font-semibold tracking-tight text-text-primary hover:text-accent transition-colors"
-          style={{ fontFamily: "'Cormorant Garamond', serif" }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={
-              currentLocale === "zh"
-                ? "/favicons/zh/icon-192.png"
-                : "/favicons/en/icon.svg"
-            }
-            alt=""
-            width={24}
-            height={24}
-            className="w-6 h-6 rounded-sm"
-          />
-          T. LIU
-        </Link>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
-            const className = item.disabled
-              ? "text-base line-through decoration-1 text-text-tertiary hover:text-text-secondary transition-colors"
-              : `text-base transition-colors ${
-                  isActive
-                    ? "text-accent font-medium"
-                    : "text-text-secondary hover:text-text-primary"
-                }`;
-            return (
-              <Link
-                key={item.key}
-                href={item.href}
-                title={item.disabled ? "Under maintenance" : undefined}
-                className={className}
-              >
-                {t(item.key)}
-              </Link>
-            );
-          })}
-
-          {/* Language switch */}
-          <button
-            onClick={switchLocale}
-            className="text-[13px] px-2 py-1 border border-border rounded-md text-text-secondary hover:text-text-primary hover:border-text-tertiary transition-colors"
-          >
-            {currentLocale === "en" ? "\u4e2d" : "EN"}
-          </button>
-
-          {/* Theme toggle */}
-          <PullCord isZh={currentLocale === "zh"} />
-        </div>
-
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-text-secondary hover:text-text-primary"
-          aria-label="Menu"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            {mobileOpen ? (
-              <>
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </>
-            ) : (
-              <>
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </>
-            )}
-          </svg>
+    <>
+      {!collapsed && <aside className="site-rail">{sidebar(false)}</aside>}
+      <header className="page-bar">
+        <button className="open-drawer" aria-haspopup="dialog" aria-controls="menu-drawer" onClick={() => drawer.current?.showModal()}>
+          <Icon name="menu" />{menuLabel}
         </button>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-border-light bg-bg-primary/95 backdrop-blur-md">
-          <div className="px-6 py-4 space-y-3">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href;
-              const className = item.disabled
-                ? "block text-base line-through decoration-1 text-text-tertiary"
-                : `block text-base ${
-                    isActive ? "text-accent font-medium" : "text-text-secondary"
-                  }`;
-              return (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={className}
-                >
-                  {t(item.key)}
-                </Link>
-              );
-            })}
-            <div className="flex gap-3 pt-2 border-t border-border-light">
-              <button
-                onClick={switchLocale}
-                className="text-[13px] px-2 py-1 border border-border rounded-md text-text-secondary"
-              >
-                {currentLocale === "en" ? "\u4e2d" : "EN"}
-              </button>
-              <PullCord isZh={currentLocale === "zh"} />
-            </div>
-          </div>
+        {collapsed && (
+          <button className="open-rail" onClick={() => setCollapsed(false)}>
+            <Icon name="panel" />{menuLabel}
+          </button>
+        )}
+        <Link className="crumb" href={current === "home" ? "/" : "/" + current}>
+          {t(current)}
+        </Link>
+        {pathname.split("/")[2] && <span className="detail-crumb">/　{zh ? "论文详情" : "Paper"}</span>}
+        <div className="bar-tools">
+          <button title={searchLabel} onClick={openSearch}><Icon name="search" /></button>
+          <button onClick={switchLocale} aria-label={zh ? "Switch to English" : "切换为中文"}>
+            {zh ? "EN" : "中文"}
+          </button>
+          <button onClick={toggleTheme} title={themeLabel}><Icon name={theme === "light" ? "moon" : "sun"} /></button>
         </div>
-      )}
-    </nav>
+      </header>
+      <dialog ref={drawer} id="menu-drawer" className="nav-drawer" aria-label={menuLabel}
+        onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
+        {sidebar(true)}
+      </dialog>
+      <dialog ref={search} className="site-search" aria-label={searchLabel} onClose={() => setQuery("")}
+        onClick={event => { if (event.target === event.currentTarget) search.current?.close(); }}>
+        <div className="query-row">
+          <Icon name="search" />
+          <input value={query} onChange={e => setQuery(e.target.value)}
+            aria-label={searchLabel} placeholder={zh ? "搜索页面、作品和论文" : "Search pages, artwork and papers"}
+            onKeyDown={e => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                // Closing the dialog returns focus to the search button.
+                e.preventDefault();
+                search.current?.querySelector("a")?.click();
+              }
+            }} />
+          <button title={closeLabel} onClick={() => search.current?.close()}><Icon name="close" /></button>
+        </div>
+        <div className="search-results">
+          {!results.length && <p>{zh ? "没有找到匹配的内容" : "No results found"}</p>}
+          {results.map(item => {
+            const row = <><Icon name={item.icon} /><span>{item.title}</span><small>{item.info}</small></>;
+            const [path, hash] = item.href.split("#");
+            // Use a native fragment when moving between works on the same page.
+            return hash && pathname.replace(/\/$/, "") === path.replace(/\/$/, "")
+              ? <a key={item.href} className="tree-row" href={"#" + hash} onClick={() => search.current?.close()}>{row}</a>
+              : <Link key={item.href} className="tree-row" href={item.href} onClick={() => search.current?.close()}>{row}</Link>;
+          })}
+        </div>
+      </dialog>
+    </>
   );
 }

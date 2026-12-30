@@ -9,27 +9,33 @@
     "cv": "CV"
   },
   "home": {
-    "greeting": "Hi, I'm",
     "name": "Tiancheng LIU",
-    "roleLine": "Currently Ph.D. Candidate at HKUST(GZ) and Visiting Researcher at University of Amsterdam.",
-    "bio": "I study computational approaches to aesthetic analysis in visual and cultural works, the sensing of bodily actions in creative processes, and the design of human-machine co-creative systems. My work takes the form of both published research and exhibited artworks.",
+    "roleLine": "Researcher & Artist · Multimodal Computing, Human-Computer Interaction, and Creative AI",
+    "bio": "Tiancheng studies how AI can infer people’s intentions from their movements and their aesthetic preferences from the choices they make. In his interactive installations, visitors can steer a story by turning a cube, and calligraphers can hear the rhythm of their brushstrokes.",
+    "metadata": "Tiancheng Liu is a researcher and artist working in multimodal computing, human-computer interaction, and creative AI. Explore his publications, artworks, and CV.",
     "latest": "Latest",
     "viewAll": "View all"
   },
   "research": {
     "title": "Research",
-    "subtitle": "My work sits at the intersection of multimodal computing, embodied interaction, and generative AI for creative applications.",
-    "aesthetics": {
-      "title": "Computational Calligraphy Aesthetics",
-      "description": "How can machines quantify and interpret the aesthetic qualities of Chinese calligraphy? From stroke-level features and personality correlations to full-composition layout analysis and seal carving evaluation."
+    "subtitle": "How can AI tell what someone is trying to do, and how can that person guide its response? Tiancheng approaches these questions through multimodal computing, human-computer interaction, and creative AI. To test his ideas, he builds machine learning models and working prototypes, then studies how people use them.",
+    "multimodal": {
+      "title": "Multimodal Computing",
+      "description": "Tiancheng combines images with motion data to study how people create a work. To understand how viewers respond to it, he connects visual features with their aesthetic judgments.",
+      "question": "What can a finished work reveal about the movements that made it?",
+      "body": "A line of ink records the path of a brush but leaves its rhythm open to interpretation. For BruSHŪ, Tiancheng fitted a brush with sensors that capture changes in speed and direction. Sound and projections make those changes perceptible as the calligrapher writes. In a separate study of aesthetic preferences, he paired 160 visual features of Chinese calligraphy with ratings and personality measures from 258 viewers."
     },
-    "embodied": {
-      "title": "Embodied Calligraphy & Reflective Practice",
-      "description": "Exploring the embodied knowledge in calligraphy writing \u2014 micro-actions, body movements, emotional expression \u2014 and how technology can make these implicit processes perceivable for reflection and co-creation."
+    "hci": {
+      "title": "Human-Computer Interaction",
+      "description": "How much can a person express by turning a cube or moving a bead? Tiancheng designs interfaces that put these familiar gestures to work in storytelling and music.",
+      "question": "How can people use familiar gestures to interact with a computer?",
+      "body": "In NarraStone, an installation designed by Tiancheng, visitors turn a cube to form Chinese characters. Each choice guides a language model as it continues a story, projected for the next visitor to read and extend. For FinHertip, he and his collaborators worked with a blind musician to design a beaded interface that lets the performer control layers of sound by touch."
     },
-    "performance": {
-      "title": "Human-AI Co-Creative Performance",
-      "description": "Designing performance systems where humans and AI collaborate through everyday objects, embodied gestures, and generative techniques in music and art."
+    "creativeAI": {
+      "title": "Creative AI",
+      "description": "Tiancheng explores how artists can guide generative systems as a poem takes shape in ink or a musical performance becomes a physical object.",
+      "question": "When AI contributes to a work, how do artists steer the result?",
+      "body": "In PoeMotion, Tiancheng explores how the emotional arc of a Chinese poem might guide the movement of a brush. The system generates calligraphic strokes that vary with the tone of the verse. For To Perform/To Live, he and his collaborators turned everyday objects, including an abacus and a fan, into digital instruments. After playing them, the performers worked with AI to give the music a physical form in a 3D print."
     }
   },
   "publications": {
@@ -42,7 +48,7 @@
   },
   "artwork": {
     "title": "Artwork",
-    "subtitle": "Exhibition works at the intersection of calligraphy, embodied interaction, and human-AI co-creation.",
+    "subtitle": "Tiancheng creates interactive installations, digital art, and live performances. In BruSHŪ, exhibited at the Ars Electronica Festival in Linz, Austria, he makes the rhythm of a calligrapher’s brush audible to an audience.",
     "leadArtist": "Lead Artist",
     "collaborative": "Collaborative Works"
   },
@@ -56,7 +62,7 @@
   "subscribe": {
     "eyebrow": "Newsletter",
     "title": "Subscribe to research updates",
-    "description": "Occasional updates on my new papers, projects, and artworks. No advertising and no crowded inbox.",
+    "description": "Occasional updates on Tiancheng’s papers, projects, and artworks.",
     "emailLabel": "Email address",
     "emailPlaceholder": "you@example.com",
     "button": "Subscribe",
@@ -67,12 +73,17 @@
   },
   "about": {
     "title": "About",
-    "storyTitle": "My Story",
-    "story1": "I\u2019m Tiancheng LIU, a Ph.D. candidate in Computational Media and Arts at HKUST (Guangzhou), and currently a visiting researcher at the University of Amsterdam\u2019s MultiX Lab.",
-    "story2": "My research journey started from a rather different place \u2014 I studied Network Engineering and Finance at South China University of Technology, then spent two years at Waseda University in Tokyo working on blockchain and cloud computing. After joining China Telecom Research Institution as an engineer, I realized my true passion lay at the intersection of technology and culture.",
-    "story3": "Now I work on computational interpretation of Chinese calligraphy, human-AI co-creative systems, and culturally-grounded generative AI. I\u2019m fascinated by how machines can understand and participate in artistic creation while respecting cultural heritage.",
-    "beyondTitle": "Beyond Research",
-    "beyond": "I founded a 300+ member campus fitness community at HKUST(GZ). I play the bamboo flute, practice calligraphy, and enjoy trekking, triathlon, and urban exploration. I speak Mandarin, English, Cantonese, and Japanese.",
+    "storyTitle": "Background",
+    "identity": "Tiancheng Liu is a researcher and artist working in multimodal computing, human-computer interaction, and creative AI. He studies how AI can interpret people’s intentions and aesthetic preferences, and how artists can direct the systems they work with.",
+    "doctorate": "Tiancheng has defended his Ph.D. thesis in <program>Computational Media and Arts</program> at <university>HKUST (Guangzhou)</university> and expects to receive his degree in January 2027. <supervisor>Kang Zhang</supervisor> supervised his doctoral research, with <cosupervisor>Chen Liang</cosupervisor> as co-supervisor. During a research visit to the <amsterdam>University of Amsterdam</amsterdam>’s <lab>MultiX Lab</lab> from April to August 2026, he worked with <collaborator>Nanne van Noord</collaborator> on detecting individual characters in full pages of Chinese calligraphy.",
+    "background": "Before applying machine learning to the study of art, Tiancheng worked in quantitative research at GF Securities and built models to forecast traffic flow from live sensor data at China Telecom Research Institute.",
+    "practiceTitle": "Research and artistic practice",
+    "research": "Why do some viewers prefer a more balanced composition? Tiancheng uses computer vision to measure features of strokes and layouts, then tests how those features relate to viewers’ preferences. His first-author papers have appeared at ACM Multimedia, SIGGRAPH, SIGGRAPH Asia, ECCV, ISEA, and VINCI. At ACM ICMR, he co-organized and taught the tutorial Understanding Art & Culture.",
+    "art": "In the studio, he turns his attention to the person making the work. For BruSHŪ, he built a brush that lets a calligrapher hear changes in the rhythm of a stroke. The piece was shown at the Ars Electronica Festival in Linz, Austria. His independent and collaborative practice also spans digital art and live performance.",
+    "future": "Alongside his independent art practice, Tiancheng plans to continue his work in multimodal computing and explore AI agents and AI safety.",
+    "educationTitle": "Education and research visits",
+    "beyondTitle": "Beyond research",
+    "beyond": "At HKUST (Guangzhou), Tiancheng founded a fitness community that grew to more than 300 students and staff. He enjoys trekking and triathlons. On quieter days, he plays the bamboo flute, practices calligraphy, or explores a city through its museums.",
     "languagesTitle": "Languages",
     "languages": {
       "mandarin": "Mandarin",
@@ -81,13 +92,13 @@
       "japanese": "Japanese (N2)"
     },
     "connectTitle": "Get in Touch",
-    "connect": "I\u2019m always open to interesting conversations and collaboration opportunities."
+    "connect": "Tiancheng welcomes inquiries about research collaborations, exhibitions, and performances."
   },
   "cv": {
     "title": "Curriculum Vitae",
-    "description": "Read my CV below or download the English or Chinese PDF.",
+    "description": "Read Tiancheng’s CV below or download a PDF in English or Chinese.",
     "download": "Download CV (PDF)",
-    "lastUpdated": "Last updated: October 2026"
+    "lastUpdated": "Last updated: December 2026"
   },
   "footer": {
     "copyright": "\u00a9 2026 Tiancheng LIU. Built with Next.js."

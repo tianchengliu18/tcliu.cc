@@ -23,31 +23,10 @@ export default async function PublicationDetailPage({ params }: PageProps) {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      {/* Breadcrumb */}
-      <nav className="text-[13px] text-text-tertiary mb-8">
-        <Link href="/" className="hover:text-accent transition-colors">
-          Home
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/publications" className="hover:text-accent transition-colors">
-          Publications
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-text-secondary">{pub.venueShort}</span>
-      </nav>
-
-      {/* Venue badge + year */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="px-2.5 py-0.5 rounded bg-accent/10 text-accent text-[12px] font-semibold tracking-wide uppercase">
-          {pub.venueShort}
-        </span>
+      <div className="flex flex-wrap items-center gap-3 mb-3 text-[13px] text-text-tertiary">
+        <span>{pub.venueShort}</span>
         <PublicationRankings rankings={pub.rankings} />
-        {pub.isFirstAuthor && (
-          <span className="text-[12px] text-text-tertiary inline-flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            First Author
-          </span>
-        )}
+        {pub.isFirstAuthor && <span>{locale === "zh" ? "第一作者" : "First author"}</span>}
       </div>
 
       {/* Title */}
@@ -80,13 +59,13 @@ export default async function PublicationDetailPage({ params }: PageProps) {
       </p>
 
       {/* Action buttons */}
-      <div className="flex flex-wrap gap-2 mb-10">
+      <div className="flex flex-wrap gap-x-4 gap-y-2 mb-10">
         {pub.pdfUrl && (
           <a
             href={pub.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm px-3.5 py-1.5 border border-accent text-accent rounded-md hover:bg-accent hover:text-white transition-colors"
+            className="text-sm text-link"
           >
             PDF
           </a>
@@ -96,7 +75,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
             href={pub.codeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm px-3.5 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            className="text-sm text-link"
           >
             Code
           </a>
@@ -106,7 +85,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
             href={pub.projectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm px-3.5 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            className="text-sm text-link"
           >
             Project
           </a>
@@ -116,7 +95,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
             href={pub.arxivUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm px-3.5 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            className="text-sm text-link"
           >
             arXiv
           </a>
@@ -126,7 +105,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
             href={`https://doi.org/${pub.doi}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm px-3.5 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            className="text-sm text-link"
           >
             DOI
           </a>
@@ -134,7 +113,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
         {pub.bibtex && (
           <a
             href="#bibtex"
-            className="text-sm px-3.5 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+            className="text-sm text-link"
           >
             BibTeX
           </a>
@@ -143,7 +122,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
 
       {/* Teaser — show the full image without cropping */}
       {pub.teaser && (
-        <div className="relative w-full rounded-lg overflow-hidden border border-border-light bg-bg-secondary mb-10 flex items-center justify-center">
+        <div className="relative w-full overflow-hidden mb-10 flex items-center justify-center">
           <Image
             src={pub.teaser}
             alt={pub.title}
@@ -173,11 +152,11 @@ export default async function PublicationDetailPage({ params }: PageProps) {
 
       {/* Tags */}
       {pub.tags.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-10">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 mb-10">
           {pub.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[12px] px-2.5 py-0.5 bg-bg-secondary rounded text-text-tertiary"
+              className="text-[13px] text-text-tertiary"
             >
               {tag}
             </span>
@@ -191,7 +170,7 @@ export default async function PublicationDetailPage({ params }: PageProps) {
           <h2 className="text-[1.25rem] font-semibold text-text-primary mb-3">
             BibTeX
           </h2>
-          <pre className="text-[12px] bg-bg-secondary border border-border-light rounded-md p-4 overflow-x-auto whitespace-pre">
+          <pre className="text-[12px] py-2 overflow-x-auto whitespace-pre">
             <code>{pub.bibtex}</code>
           </pre>
         </section>

@@ -5,6 +5,10 @@ import { resolve } from "node:path";
 const root = fileURLToPath(new URL("..", import.meta.url));
 
 for (const [sourceName, publicName] of [
+  ["main-en.pdf", "Tiancheng_Liu_CV.pdf"],
+  ["main-zh.pdf", "Tiancheng_Liu_CV_CN.pdf"],
+  // Keep previously shared links and embedded copies up to date.
+  ["main-en.pdf", "cv.pdf"],
   ["main-en.pdf", "cv-en.pdf"],
   ["main-zh.pdf", "cv-zh.pdf"],
 ]) {

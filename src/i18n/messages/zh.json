@@ -9,27 +9,33 @@
     "cv": "CV"
   },
   "home": {
-    "greeting": "\u4f60\u597d\uff0c\u6211\u662f",
     "name": "\u5218\u5929\u6210",
-    "roleLine": "\u76ee\u524d\u4e3a\u9999\u6e2f\u79d1\u6280\u5927\u5b66\uff08\u5e7f\u5dde\uff09\u5728\u8bfb\u535a\u58eb\uff0c\u5e76\u62c5\u4efb\u963f\u59c6\u65af\u7279\u4e39\u5927\u5b66\u8bbf\u95ee\u7814\u7a76\u5458\u3002",
-    "bio": "\u6211\u7528\u8ba1\u7b97\u7684\u65b9\u6cd5\u7814\u7a76\u4e09\u4ef6\u4e8b\uff1a\u89c6\u89c9\u4e0e\u6587\u5316\u4f5c\u54c1\u7684\u7f8e\u5b66\u5206\u6790\u3001\u521b\u4f5c\u8fc7\u7a0b\u4e2d\u8eab\u4f53\u52a8\u4f5c\u7684\u611f\u77e5\u3001\u4ee5\u53ca\u4eba\u673a\u5171\u521b\u7cfb\u7edf\u7684\u8bbe\u8ba1\u3002\u6211\u7684\u7814\u7a76\u65e2\u4ee5\u8bba\u6587\u5f62\u5f0f\u53d1\u8868\uff0c\u4e5f\u4ee5\u827a\u672f\u4f5c\u54c1\u5f62\u5f0f\u5c55\u51fa\u3002",
+    "roleLine": "研究者与艺术家 · 多模态计算、人机交互与 Creative AI",
+    "bio": "刘天成研究 AI 如何从动作中理解人的意图，从选择中识别审美偏好。在他的互动装置里，观众转动方块就能改变故事的走向，书法家也能听见自己行笔的节奏。",
+    "metadata": "刘天成是研究者与艺术家，研究方向为多模态计算、人机交互与 Creative AI。本站收录他的研究论文、艺术作品与个人简历。",
     "latest": "\u6700\u65b0\u52a8\u6001",
     "viewAll": "\u67e5\u770b\u5168\u90e8"
   },
   "research": {
     "title": "\u7814\u7a76\u65b9\u5411",
-    "subtitle": "\u6211\u7684\u7814\u7a76\u4f4d\u4e8e\u591a\u6a21\u6001\u8ba1\u7b97\u3001\u5177\u8eab\u4ea4\u4e92\u4e0e\u521b\u610f\u5e94\u7528\u751f\u6210\u5f0f AI \u7684\u4ea4\u53c9\u70b9\u3002",
-    "aesthetics": {
-      "title": "\u8ba1\u7b97\u4e66\u6cd5\u7f8e\u5b66",
-      "description": "\u673a\u5668\u5982\u4f55\u91cf\u5316\u548c\u89e3\u8bfb\u4e2d\u56fd\u4e66\u6cd5\u7684\u7f8e\u5b66\u7279\u8d28\uff1f\u4ece\u7b14\u753b\u7279\u5f81\u4e0e\u4eba\u683c\u5173\u8054\uff0c\u5230\u7ae0\u6cd5\u5206\u6790\u4e0e\u7bc6\u523b\u7f8e\u5b66\u8bc4\u4ef7\u3002"
+    "subtitle": "AI 如何判断一个人想做什么？人又能怎样引导 AI 作出回应？围绕这两个问题，刘天成开展多模态计算、人机交互与 Creative AI 研究。他构建机器学习模型，开发软硬件原型，再通过实验和用户研究观察人们怎样使用这些系统。",
+    "multimodal": {
+      "title": "多模态计算",
+      "description": "刘天成把图像与动作数据结合起来，研究一件作品是怎样创作出来的。面对同一件作品，他也关注哪些视觉特征会影响观众的审美判断。",
+      "question": "从纸上的墨迹，能看出落笔时的节奏吗？",
+      "body": "墨迹留下了行笔的轨迹，却很难让人看出笔锋何时加速、何时停顿。为此，刘天成在 BruSHŪ 的毛笔中装入传感器，将行笔的节奏和转向实时转化为声音与投影。在另一项关于楷书审美偏好的研究中，他将 160 项视觉特征与 258 名参与者的评分和人格测量结果结合起来，分析不同的人偏好怎样的笔画与布局。"
     },
-    "embodied": {
-      "title": "\u5177\u8eab\u4e66\u6cd5\u4e0e\u53cd\u601d\u5b9e\u8df5",
-      "description": "\u63a2\u7d22\u4e66\u6cd5\u4e66\u5199\u8fc7\u7a0b\u4e2d\u7684\u5177\u8eab\u77e5\u8bc6\u2014\u2014\u5fae\u52a8\u4f5c\u3001\u8eab\u4f53\u8fd0\u52a8\u3001\u60c5\u611f\u8868\u8fbe\u2014\u2014\u4ee5\u53ca\u5982\u4f55\u901a\u8fc7\u6280\u672f\u8ba9\u8fd9\u4e9b\u9690\u6027\u8fc7\u7a0b\u53ef\u88ab\u611f\u77e5\u548c\u53cd\u601d\u3002"
+    "hci": {
+      "title": "人机交互",
+      "description": "转动方块可以续写故事，拨动串珠可以控制声音。刘天成从这些熟悉的动作出发，设计用于叙事和音乐表演的交互界面。",
+      "question": "如何让人用熟悉的动作与计算机互动？",
+      "body": "在刘天成设计的装置 NarraStone 中，观众转动方块组合汉字。语言模型根据每个人选出的字续写故事，下一位观众读到投影中的碑文后，又可以接着写下去。在 FinHertip 项目中，他和团队与一位盲人音乐家共同设计了一套串珠界面，让演奏者凭触觉控制多层声音。"
     },
-    "performance": {
-      "title": "\u4eba\u673a\u5171\u521b\u8868\u6f14",
-      "description": "\u8bbe\u8ba1\u4eba\u4e0e AI \u901a\u8fc7\u65e5\u5e38\u7269\u54c1\u3001\u5177\u8eab\u624b\u52bf\u548c\u751f\u6210\u6280\u672f\u5728\u97f3\u4e50\u4e0e\u827a\u672f\u8868\u6f14\u4e2d\u534f\u4f5c\u7684\u7cfb\u7edf\u3002"
+    "creativeAI": {
+      "title": "Creative AI",
+      "description": "一首诗如何化为笔墨，一场演出又如何变成可以触摸的物件？刘天成关注艺术家在转换创作媒介的过程中如何引导生成式 AI。",
+      "question": "当 AI 参与创作时，创作者如何引导作品的走向？",
+      "body": "在 PoeMotion 中，刘天成尝试让书法笔画随古诗的情绪起伏而变化。系统分析诗句的情感，再生成与之呼应的笔画。在 To Perform/To Live 中，他和合作者把算盘、扇子等日常物件改造成数字乐器。演出结束后，表演者再与 AI 一起将这场演出转化为可以触摸的 3D 打印作品。"
     }
   },
   "publications": {
@@ -42,7 +48,7 @@
   },
   "artwork": {
     "title": "\u4f5c\u54c1",
-    "subtitle": "\u4e66\u6cd5\u3001\u5177\u8eab\u4ea4\u4e92\u4e0e\u4eba\u673a\u5171\u521b\u4ea4\u6c47\u5904\u7684\u5c55\u89c8\u4f5c\u54c1\u3002",
+    "subtitle": "刘天成的创作涵盖互动装置、数字艺术与现场表演。在奥地利林茨电子艺术节展出的 BruSHŪ 中，他让观众听见了书法家运笔的节奏。",
     "leadArtist": "\u4e3b\u5bfc\u827a\u672f\u5bb6",
     "collaborative": "\u5408\u4f5c\u4f5c\u54c1"
   },
@@ -56,23 +62,28 @@
   "subscribe": {
     "eyebrow": "Newsletter",
     "title": "\u8ba2\u9605\u7814\u7a76\u52a8\u6001",
-    "description": "\u4e0d\u5b9a\u671f\u6536\u5230\u6211\u7684\u65b0\u8bba\u6587\u3001\u9879\u76ee\u4e0e\u4f5c\u54c1\u66f4\u65b0\u3002\u65e0\u5e7f\u544a\uff0c\u4e0d\u4f1a\u9891\u7e41\u6253\u6270\u3002",
+    "description": "不定期接收刘天成的论文、项目与艺术作品更新。",
     "emailLabel": "\u90ae\u7bb1\u5730\u5740",
     "emailPlaceholder": "you@example.com",
     "button": "\u8ba2\u9605",
     "privacy": "\u90ae\u7bb1\u4ec5\u7528\u4e8e\u53d1\u9001\u8fd9\u4e9b\u66f4\u65b0\uff0c\u4f60\u53ef\u4ee5\u968f\u65f6\u9000\u8ba2\u3002\u63d0\u4ea4\u540e\u8bf7\u524d\u5f80\u90ae\u7bb1\u786e\u8ba4\u8ba2\u9605\u3002",
     "skip": "\u6682\u65f6\u8df3\u8fc7",
-    "alreadySubscribed": "\u6211\u5df2\u8ba2\u9605\uff0c\u4e0d\u518d\u663e\u793a",
+    "alreadySubscribed": "已订阅，不再显示",
     "close": "\u5173\u95ed\u8ba2\u9605\u5f39\u7a97"
   },
   "about": {
-    "title": "\u5173\u4e8e\u6211",
-    "storyTitle": "\u6211\u7684\u6545\u4e8b",
-    "story1": "\u6211\u662f\u5218\u5929\u6210\uff0c\u9999\u6e2f\u79d1\u6280\u5927\u5b66\uff08\u5e7f\u5dde\uff09\u8ba1\u7b97\u5a92\u4f53\u4e0e\u827a\u672f\u4e13\u4e1a\u7684\u535a\u58eb\u5019\u9009\u4eba\uff0c\u76ee\u524d\u5728\u963f\u59c6\u65af\u7279\u4e39\u5927\u5b66 MultiX \u5b9e\u9a8c\u5ba4\u505a\u8bbf\u95ee\u7814\u7a76\u3002",
-    "story2": "\u6211\u7684\u7814\u7a76\u4e4b\u8def\u59cb\u4e8e\u4e00\u4e2a\u622a\u7136\u4e0d\u540c\u7684\u8d77\u70b9\u2014\u2014\u672c\u79d1\u5728\u534e\u5357\u7406\u5de5\u5927\u5b66\u5b66\u4e60\u7f51\u7edc\u5de5\u7a0b\u548c\u91d1\u878d\u5b66\uff0c\u7136\u540e\u5728\u65e9\u7a3b\u7530\u5927\u5b66\u5ea6\u8fc7\u4e86\u4e24\u5e74\uff0c\u7814\u7a76\u533a\u5757\u94fe\u4e0e\u4e91\u8ba1\u7b97\u3002\u5728\u4e2d\u56fd\u7535\u4fe1\u7814\u7a76\u9662\u505a\u5de5\u7a0b\u5e08\u540e\uff0c\u6211\u610f\u8bc6\u5230\u81ea\u5df1\u771f\u6b63\u7684\u70ed\u60c5\u5728\u4e8e\u6280\u672f\u4e0e\u6587\u5316\u7684\u4ea4\u6c47\u5904\u3002",
-    "story3": "\u73b0\u5728\u6211\u7684\u7814\u7a76\u65b9\u5411\u662f\u4e2d\u56fd\u4e66\u6cd5\u7684\u8ba1\u7b97\u89e3\u8bfb\u3001\u4eba\u673a\u5171\u521b\u7cfb\u7edf\u4ee5\u53ca\u690d\u6839\u6587\u5316\u7684\u751f\u6210\u5f0f AI\u3002\u6211\u7740\u8ff7\u4e8e\u673a\u5668\u5982\u4f55\u5728\u5c0a\u91cd\u6587\u5316\u9057\u4ea7\u7684\u540c\u65f6\uff0c\u7406\u89e3\u5e76\u53c2\u4e0e\u827a\u672f\u521b\u4f5c\u3002",
-    "beyondTitle": "\u7814\u7a76\u4e4b\u5916",
-    "beyond": "\u6211\u5728\u6e2f\u79d1\u5e7f\u521b\u7acb\u4e86\u4e00\u4e2a 300+ \u4eba\u7684\u6821\u56ed\u5065\u8eab\u793e\u7fa4\u3002\u6211\u5439\u7af9\u7b1b\u3001\u7ec3\u4e66\u6cd5\uff0c\u4e5f\u559c\u6b22\u5f92\u6b65\u3001\u94c1\u4eba\u4e09\u9879\u548c\u57ce\u5e02\u63a2\u7d22\u3002\u6211\u4f1a\u666e\u901a\u8bdd\u3001\u82f1\u8bed\u3001\u7ca4\u8bed\u548c\u65e5\u8bed\u3002",
+    "title": "关于刘天成",
+    "storyTitle": "个人简介",
+    "identity": "刘天成是研究者与艺术家，研究方向为多模态计算、人机交互与 Creative AI。他关注 AI 如何理解人的意图与审美偏好，也研究艺术家如何引导 AI 参与创作。",
+    "doctorate": "在<university>香港科技大学（广州）</university>，刘天成师从<supervisor>张康</supervisor>教授，副导师为<cosupervisor>梁宸</cosupervisor>。他已通过<program>计算媒体与艺术</program>博士论文答辩，预计于 2027 年 1 月获授学位。2026 年 4 月至 8 月，他在<amsterdam>阿姆斯特丹大学</amsterdam> <lab>MultiX 实验室</lab>担任访问研究员，与 <collaborator>Nanne van Noord</collaborator> 合作研究如何从整页书法作品中检测单字。",
+    "background": "在把机器学习用于艺术研究之前，他曾在广发证券从事量化研究，也曾在中国电信研究院利用实时传感器数据预测交通流量。",
+    "practiceTitle": "研究与艺术实践",
+    "research": "为什么有些人更喜欢布局均衡的书法作品？刘天成用计算机视觉方法分析笔画与章法，再通过感知实验研究这些特征与观众偏好的关系。他以第一作者身份在 ACM Multimedia、SIGGRAPH、SIGGRAPH Asia、ECCV、ISEA 和 VINCI 等会议上发表论文，也曾在 ACM ICMR 共同策划并主讲专题教程《Understanding Art & Culture》。",
+    "art": "回到工作室，他把目光从观众转向创作者。为创作 BruSHŪ，他制作了一支能让书法家听见自己行笔节奏的毛笔。这件作品曾在奥地利林茨电子艺术节（Ars Electronica）展出。他的艺术实践还包括数字艺术与现场表演，既有独立创作，也有跨学科合作。",
+    "future": "接下来，刘天成计划在继续独立艺术创作的同时，深入研究多模态计算，并探索 AI 智能体与 AI 安全。",
+    "educationTitle": "教育与访学经历",
+    "beyondTitle": "研究之外",
+    "beyond": "刘天成在香港科技大学（广州）创立的健身社群吸引了 300 多名师生。他喜欢徒步和铁人三项，闲时也吹竹笛、练书法，或在一座城市的博物馆里慢慢逛。",
     "languagesTitle": "\u8bed\u8a00",
     "languages": {
       "mandarin": "\u666e\u901a\u8bdd",
@@ -80,14 +91,14 @@
       "cantonese": "\u7ca4\u8bed",
       "japanese": "\u65e5\u8bed (N2)"
     },
-    "connectTitle": "\u8054\u7cfb\u6211",
-    "connect": "\u6211\u59cb\u7ec8\u5bf9\u6709\u8da3\u7684\u5bf9\u8bdd\u548c\u5408\u4f5c\u673a\u4f1a\u4fdd\u6301\u5f00\u653e\u3002"
+    "connectTitle": "联系方式",
+    "connect": "欢迎就研究合作、展览或演出与刘天成联系。"
   },
   "cv": {
     "title": "\u5c65\u5386",
     "description": "在下方阅读简历，或下载中文、英文 PDF。",
     "download": "\u4e0b\u8f7d CV (PDF)",
-    "lastUpdated": "最后更新：2026年10月"
+    "lastUpdated": "最后更新：2026年12月"
   },
   "footer": {
     "copyright": "\u00a9 2026 \u5218\u5929\u6210\u3002\u57fa\u4e8e Next.js \u6784\u5efa\u3002"

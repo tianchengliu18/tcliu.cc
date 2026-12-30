@@ -34,7 +34,6 @@ function ArtworkContent({ locale }: { locale: string }) {
       {/* Lead Artist */}
       <section className="mb-16">
         <div className="flex items-center gap-3 mb-8">
-          <span className="w-2 h-2 rounded-full bg-accent" />
           <h2 className="text-[1.25rem] font-semibold text-text-primary">
             {t("leadArtist")}
           </h2>
@@ -50,7 +49,6 @@ function ArtworkContent({ locale }: { locale: string }) {
       {/* Collaborative Works */}
       <section>
         <div className="flex items-center gap-3 mb-8">
-          <span className="w-2 h-2 rounded-full bg-accent-secondary" />
           <h2 className="text-[1.25rem] font-semibold text-text-primary">
             {t("collaborative")}
           </h2>
@@ -66,6 +64,16 @@ function ArtworkContent({ locale }: { locale: string }) {
   );
 }
 
+// Reserve each image’s natural aspect ratio so deep links stay in position while loading.
+const imageSize: Record<string, [number, number]> = {
+  brushu: [3176, 1434],
+  poemotion: [2323, 1054],
+  narrastone: [2263, 1260],
+  "to-perform-to-live": [2056, 1029],
+  finhertip: [2058, 1083],
+  "body-movements": [3840, 3840],
+};
+
 function ArtworkCard({
   work,
   isZh,
@@ -73,18 +81,20 @@ function ArtworkCard({
   work: Artwork;
   isZh: boolean;
 }) {
+  const [width, height] = imageSize[work.id] ?? [1600, 1200];
   const statement = isZh ? work.statementZh : work.statementEn;
 
   return (
-    <div className="border border-border-light rounded-lg overflow-hidden bg-bg-card hover:shadow-md transition-shadow">
+    <div id={work.id} className="space-y-5">
       {/* Image / documentation */}
       {work.image ? (
-        <div className="w-full bg-bg-secondary">
+        <div className="w-full">
           <Image
             src={work.image}
             alt={work.title}
-            width={1600}
-            height={1200}
+            width={width}
+            height={height}
+            loading={work.id === "brushu" ? "eager" : "lazy"}
             sizes="(min-width: 768px) 768px, 100vw"
             className="w-full h-auto"
           />
@@ -96,29 +106,20 @@ function ArtworkCard({
       )}
 
       {/* Content */}
-      <div className="p-6">
-        <div className="flex items-start justify-between gap-4 mb-3">
+      <div>
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
           <div>
             <h3 className="text-[1.25rem] font-semibold text-text-primary">
               {work.title}
             </h3>
           </div>
-          <span
-            className={`shrink-0 text-[13px] px-2.5 py-1 rounded-md border ${
-              work.role === "lead"
-                ? "border-accent text-accent bg-accent/5"
-                : "border-border text-text-tertiary"
-            }`}
-          >
-            {work.role === "lead" ? "Lead Artist" : "Collaborator"}
-          </span>
+          <time className="text-sm text-text-tertiary">{work.year}</time>
         </div>
 
         {/* Exhibition info */}
         <div className="mb-3 space-y-1">
           {work.exhibitions.map((ex, i) => (
             <div key={i} className="flex items-start gap-2">
-              <span className="text-[13px] text-accent mt-0.5">&#9654;</span>
               <p className="text-[13px] text-text-secondary">{ex}</p>
             </div>
           ))}
@@ -136,14 +137,14 @@ function ArtworkCard({
         </p>
 
         {work.links.length > 0 && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-4">
             {work.links.map((link) => (
               <a
                 key={link.label}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13px] px-2.5 py-1 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+                className="text-sm text-link"
               >
                 {link.label}
               </a>

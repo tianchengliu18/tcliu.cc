@@ -46,22 +46,17 @@ function NewsCard({ item, locale }: { item: NewsItem; locale: string }) {
   const title = isZh ? item.titleZh : item.titleEn;
   const dateLabel = formatNewsDate(item, locale);
   const typeLabel = newsTypeLabel(item.type, locale);
-  const accent =
-    item.type === "paper"
-      ? "bg-accent/10 text-accent"
-      : "bg-accent-secondary/10 text-accent-secondary";
-
   return (
-    <article className="p-5 border border-border-light rounded-lg bg-bg-card hover:shadow-sm transition-shadow">
+    <article className="py-4 border-t border-border-light">
       <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-        <span className={`text-[13px] px-2 py-0.5 rounded ${accent}`}>
+        <span className="text-[13px] text-text-tertiary">
           {typeLabel}
         </span>
         <span className="text-[13px] text-text-tertiary">{dateLabel}</span>
       </div>
       <p className="text-base text-text-primary leading-relaxed">{title}</p>
       {item.links && item.links.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-3">
+        <div className="flex flex-wrap gap-4 mt-2">
           {item.links.map((link) =>
             link.external ? (
               <a
@@ -69,7 +64,7 @@ function NewsCard({ item, locale }: { item: NewsItem; locale: string }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[12px] px-2.5 py-0.5 border border-border rounded-full text-text-secondary hover:text-accent hover:border-accent transition-colors"
+                className="text-sm text-link"
               >
                 {link.label}
               </a>
@@ -77,7 +72,7 @@ function NewsCard({ item, locale }: { item: NewsItem; locale: string }) {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-[12px] px-2.5 py-0.5 border border-border rounded-full text-text-secondary hover:text-accent hover:border-accent transition-colors"
+                className="text-sm text-link"
               >
                 {link.label}
               </Link>

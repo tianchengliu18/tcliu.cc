@@ -27,20 +27,37 @@ function AboutContent({ locale }: { locale: string }) {
   const isZh = locale === "zh";
 
   const education = [
-    { period: "2026", place: "University of Amsterdam", role: "Visiting Researcher" },
-    { period: "2022 \u2013 Present", place: "HKUST (Guangzhou)", role: "Ph.D. in CMA" },
-    { period: "2018 \u2013 2020", place: "Waseda University", role: "M.Eng" },
     {
-      period: "2014 \u2013 2018",
-      place: "South China Univ. of Tech.",
-      role: isZh
-        ? "\u5de5\u5b66\u5b66\u58eb\uff08\u7f51\u7edc\u5de5\u7a0b\uff09\u00b7 \u7ecf\u6d4e\u5b66\u5b66\u58eb\uff08\u91d1\u878d\u5b66\uff0c\u53cc\u5b66\u4f4d\uff09"
-        : "B.Eng in Network Engineering \u00b7 B.Econ in Finance (dual degree)",
+      period: isZh ? "2026 年 4 月至 8 月" : "Apr – Aug 2026",
+      place: isZh ? "阿姆斯特丹大学" : "University of Amsterdam",
+      role: isZh ? "MultiX 实验室访问研究员" : "Visiting Researcher, MultiX Lab",
+    },
+    {
+      period: isZh ? "2022 年 9 月至 2027 年 1 月（预计）" : "Sep 2022 – Jan 2027 (expected)",
+      place: isZh ? "香港科技大学（广州）" : "HKUST (Guangzhou)",
+      role: isZh ? "计算媒体与艺术博士（已通过答辩）" : "Ph.D. in Computational Media and Arts (thesis defended)",
+    },
+    {
+      period: "2018 – 2020",
+      place: isZh ? "早稻田大学" : "Waseda University",
+      role: isZh ? "工学硕士（信息学）" : "M.Eng. in Information",
+    },
+    {
+      period: "2014 – 2018",
+      place: isZh ? "华南理工大学" : "South China University of Technology",
+      role: isZh ? "网络工程与金融学双学位" : "B.Eng. in Network Engineering and B.Econ. in Finance",
     },
   ];
 
-  const linkClass =
-    "text-text-primary underline decoration-1 underline-offset-2 hover:text-accent transition-colors";
+  function link(href: string) {
+    return function ProfileLink(label: React.ReactNode) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">
+          {label}
+        </a>
+      );
+    };
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-16">
@@ -48,88 +65,38 @@ function AboutContent({ locale }: { locale: string }) {
         {t("title")}
       </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="space-y-10">
         {/* Main story */}
-        <div className="md:col-span-2 space-y-8">
+        <div className="space-y-8">
           <section>
             <h2 className="font-body text-[1.25rem] font-semibold text-text-primary mb-4">
               {t("storyTitle")}
             </h2>
             <div className="space-y-4 text-text-secondary leading-relaxed">
-              {isZh ? (
-                <>
-                  <p>
-                    我是刘天成，
-                    <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      香港科技大学（广州）
-                    </a>
-                    <a href="https://cma.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      计算媒体与艺术
-                    </a>
-                    在读博士，导师{" "}
-                    <a href="http://www.art4.gift/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      张康
-                    </a>
-                    ，副导师{" "}
-                    <a href="https://cma.hkust-gz.edu.cn/faculty-regular/chen-liang/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      梁宸
-                    </a>
-                    。目前在
-                    <a href="https://www.uva.nl/en" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      阿姆斯特丹大学
-                    </a>
-                    {" "}
-                    <a href="https://multix.io/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      MultiX 实验室
-                    </a>
-                    担任访问研究员，与{" "}
-                    <a href="https://nanne.github.io/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Nanne van Noord
-                    </a>{" "}
-                    合作。
-                  </p>
-                  <p>
-                    我走到这里走了一条长路。本科在华南理工大学读了网络工程与金融学双学位，然后在早稻田大学完成工程硕士。东京那两年的真正意义在别处。大部分周末我泡在东京的现当代美术馆与画廊里，那里看到的作品重塑了我对计算可以做什么的理解。回国开始计算媒体与艺术博士时，我选择中国书法作为研究对象，因为那是我最熟悉、也最希望被机器认真对待的文化实践。
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p>
-                    I&apos;m Tiancheng LIU, a Ph.D. candidate in{" "}
-                    <a href="https://cma.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Computational Media and Arts
-                    </a>{" "}
-                    at{" "}
-                    <a href="https://www.hkust-gz.edu.cn/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      HKUST (Guangzhou)
-                    </a>
-                    , supervised by{" "}
-                    <a href="http://www.art4.gift/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Kang Zhang
-                    </a>{" "}
-                    and co-supervised by{" "}
-                    <a href="https://cma.hkust-gz.edu.cn/faculty-regular/chen-liang/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Chen Liang
-                    </a>
-                    . I&apos;m currently a visiting researcher at the{" "}
-                    <a href="https://www.uva.nl/en" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      University of Amsterdam
-                    </a>
-                    &apos;s{" "}
-                    <a href="https://multix.io/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      MultiX Lab
-                    </a>
-                    , working with{" "}
-                    <a href="https://nanne.github.io/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                      Nanne van Noord
-                    </a>
-                    .
-                  </p>
-                  <p>
-                    I came here through a long route. A dual degree in Network Engineering and Finance at South China University of Technology, then engineering at Waseda University in Tokyo. The Tokyo years mattered for a different reason. I spent most of my free time in the city&apos;s contemporary art museums and galleries, and the work I saw there reshaped what I thought computation could be for. When I returned to start a PhD in Computational Media and Arts, I chose Chinese calligraphy as my subject, because it was the cultural practice I knew best and most wanted machines to take seriously.
-                  </p>
-                </>
-              )}
+              <p>{t("identity")}</p>
+              <p>
+                {t.rich("doctorate", {
+                  university: link("https://www.hkust-gz.edu.cn/"),
+                  program: link("https://cma.hkust-gz.edu.cn/"),
+                  supervisor: link("http://www.art4.gift/"),
+                  cosupervisor: link("https://cma.hkust-gz.edu.cn/faculty-regular/chen-liang/"),
+                  amsterdam: link("https://www.uva.nl/en"),
+                  lab: link("https://multix.io/"),
+                  collaborator: link("https://nanne.github.io/"),
+                })}
+              </p>
+              <p>{t("background")}</p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-body text-[1.25rem] font-semibold text-text-primary mb-4">
+              {t("practiceTitle")}
+            </h2>
+            <div className="space-y-4 text-text-secondary leading-relaxed">
+              <p>{t("research")}</p>
+              <p>{t("art")}</p>
+              <p>{t("future")}</p>
             </div>
           </section>
 
@@ -149,7 +116,7 @@ function AboutContent({ locale }: { locale: string }) {
             </p>
             <a
               href="mailto:tcliu767@connect.hkust-gz.edu.cn"
-              className="inline-block text-base px-4 py-2 bg-accent text-white rounded-md hover:bg-accent-hover transition-colors"
+              className="text-link break-all"
             >
               tcliu767@connect.hkust-gz.edu.cn
             </a>
@@ -160,16 +127,15 @@ function AboutContent({ locale }: { locale: string }) {
         <div className="space-y-8">
           {/* Education timeline */}
           <div>
-            <h3 className="text-[13px] font-medium text-text-tertiary uppercase tracking-wider mb-4">
-              Education
+            <h3 className="text-xl font-semibold mb-4">
+              {t("educationTitle")}
             </h3>
             <div className="space-y-4">
               {education.map((edu) => (
                 <div
                   key={edu.place}
-                  className="relative pl-4 border-l-2 border-border-light"
+                  className="space-y-0.5"
                 >
-                  <span className="absolute left-[-5px] top-1 w-2 h-2 rounded-full bg-accent" />
                   <p className="text-[13px] text-text-tertiary">{edu.period}</p>
                   <p className="text-base font-medium text-text-primary">
                     {edu.place}
@@ -182,7 +148,7 @@ function AboutContent({ locale }: { locale: string }) {
 
           {/* Languages */}
           <div>
-            <h3 className="text-[13px] font-medium text-text-tertiary uppercase tracking-wider mb-3">
+            <h3 className="text-xl font-semibold mb-3">
               {t("languagesTitle")}
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -191,7 +157,7 @@ function AboutContent({ locale }: { locale: string }) {
               ).map((lang) => (
                 <span
                   key={lang}
-                  className="text-[13px] px-2.5 py-1 bg-bg-secondary rounded-md text-text-secondary"
+                  className="text-sm text-text-secondary"
                 >
                   {t(`languages.${lang}`)}
                 </span>

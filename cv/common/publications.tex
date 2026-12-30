@@ -1,0 +1,20 @@
+% Only the public categories below appear in either CV.
+\nocite{*}
+\begingroup
+\setlength{\emergencystretch}{2em}
+
+\subsection*{\acceptedheading}
+\printbibliography[filter=accepted,heading=none,resetnumbers=true]
+
+\subsection*{\publishedheading}
+\printbibliography[filter=published,heading=none,resetnumbers=true]
+
+\subsection*{\presentationheading}
+\printbibliography[keyword=presentation,heading=none,resetnumbers=true]
+
+% Keep the manuscript under revision separate from numbered publications.
+\subsection*{\revisionheading}
+\AtNextCite{\defcounter{maxnames}{99}}
+\AtNextCitekey{\clearfield{note}}
+\noindent\fullcite{liu2025calligraphyAesthetics}.\par
+\endgroup

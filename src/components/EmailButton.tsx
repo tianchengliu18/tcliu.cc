@@ -42,7 +42,7 @@ export default function EmailButton({ label, email }: Props) {
       href={`mailto:${email}`}
       onClick={handleClick}
       title={email}
-      className="relative text-base px-3 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
+      className="text-link"
     >
       {copied ? "Copied!" : label}
     </a>

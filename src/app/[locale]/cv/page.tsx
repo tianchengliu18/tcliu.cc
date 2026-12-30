@@ -24,37 +24,26 @@ export default async function CVPage({
 
 function CVContent({ isZh }: { isZh: boolean }) {
   const t = useTranslations("cv");
-  const pdfUrl = isZh ? "/cv-zh.pdf" : "/cv-en.pdf";
-
-  const buttons: { href: string; label: string; primary: boolean; filename: string }[] = isZh
-    ? [
-        { href: "/cv-zh.pdf", label: "下载中文版 CV (PDF)", primary: true, filename: "Tiancheng-Liu-CV-zh.pdf" },
-        { href: "/cv-en.pdf", label: "Download English CV (PDF)", primary: false, filename: "Tiancheng-Liu-CV-en.pdf" },
-      ]
-    : [
-        { href: "/cv-en.pdf", label: "Download English CV (PDF)", primary: true, filename: "Tiancheng-Liu-CV-en.pdf" },
-        { href: "/cv-zh.pdf", label: "下载中文版 CV (PDF)", primary: false, filename: "Tiancheng-Liu-CV-zh.pdf" },
-      ];
+  const english = { filename: "Tiancheng_Liu_CV.pdf", label: "Download English CV (PDF)" };
+  const chinese = { filename: "Tiancheng_Liu_CV_CN.pdf", label: "下载中文版 CV (PDF)" };
+  const buttons = isZh ? [chinese, english] : [english, chinese];
+  const pdfUrl = "/" + buttons[0].filename;
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
-      <div className="text-center mb-8">
+      <div className="mb-8">
         <h1 className="font-body text-[2.5rem] font-bold text-text-primary mb-3">
           {t("title")}
         </h1>
         <p className="text-text-secondary mb-6">{t("description")}</p>
 
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
           {buttons.map((b) => (
             <a
-              key={b.href}
-              href={b.href}
+              key={b.filename}
+              href={"/" + b.filename}
               download={b.filename}
-              className={
-                b.primary
-                  ? "inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-md hover:bg-accent-hover transition-colors font-medium text-base"
-                  : "inline-flex items-center gap-2 px-6 py-3 border border-border rounded-md text-text-secondary hover:text-text-primary hover:border-text-tertiary transition-colors text-base"
-              }
+              className="inline-flex items-center gap-2 text-link"
             >
               <svg
                 width="16"
@@ -78,17 +67,12 @@ function CVContent({ isZh }: { isZh: boolean }) {
         <p className="text-[13px] text-text-tertiary mt-4">{t("lastUpdated")}</p>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border-light bg-bg-card shadow-sm">
+      <div className="overflow-hidden border border-border-light">
         <iframe
           src={`${pdfUrl}#toolbar=1&navpanes=0`}
           title={isZh ? "中文版 CV 预览" : "English CV preview"}
           className="block w-full h-[75vh] min-h-[640px] bg-white"
-        >
-          <p>
-            {isZh ? "浏览器无法显示 PDF。" : "Your browser cannot display this PDF."}{" "}
-            <a href={pdfUrl}>{isZh ? "打开 CV" : "Open the CV"}</a>
-          </p>
-        </iframe>
+        />
       </div>
       <p className="mt-3 text-center text-[13px] text-text-tertiary">
         {isZh ? "如果预览未显示，" : "If the preview does not appear, "}

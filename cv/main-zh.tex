@@ -1,11 +1,19 @@
+% !TEX program = xelatex
 \documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
 \newcommand{\cvbibresource}{references.bib}
 \input{common/cv-style}
 
-\setCJKmainfont{Hiragino Sans GB}
-\setCJKsansfont{Hiragino Sans GB}
+\IfFontExistsTF{STHeitiSC-Light}{
+  \setCJKmainfont{STHeitiSC-Light}[BoldFont=STHeitiSC-Medium,ItalicFont=STHeitiSC-Light]
+  \setCJKsansfont{STHeitiSC-Light}[BoldFont=STHeitiSC-Medium,ItalicFont=STHeitiSC-Light]
+}{
+  \setCJKmainfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolHei-Regular.otf]
+}
 \linespread{0.95}
 \titlespacing*{\section}{0pt}{0.6\baselineskip}{0.35\baselineskip}
+
+\hypersetup{pdfauthor={Tiancheng Liu},pdftitle={刘天成 | 个人简历},pdfdisplaydoctitle=true}
 
 \begin{document}
 \pagestyle{fancy}
@@ -17,16 +25,19 @@
 
 \begin{flushleft}
 \textbf{\LARGE 刘天成}\\[2pt]
-香港科技大学（广州）计算媒体与艺术博士候选人\\
-阿姆斯特丹大学访问研究员\\
-\href{https://tcliu.cc}{tcliu.cc} |
+研究者、艺术家 \quad 多模态计算、人机交互与 Creative AI\\
+香港科技大学（广州）计算媒体与艺术博士（预计 2027 年 1 月获学位）\\
+\href{https://tcliu.cc/}{tcliu.cc} |
+\href{https://scholar.google.com/citations?hl=en&user=lE2gOJsAAAAJ}{Google 学术} |
+\href{https://github.com/tianchengliu18/}{GitHub} |
 \href{mailto:tcliu767@connect.hkust-gz.edu.cn}{tcliu767@connect.hkust-gz.edu.cn} |
-\href{tel:15218828949}{+86 1521-8828-949}
+\href{tel:+8615218828949}{+86 152 1882 8949}
 \end{flushleft}
 
 \input{zh/0-about}
 \input{zh/1-education}
 \input{zh/2-publications}
+\input{zh/artworks}
 \input{zh/3-grants}
 \input{zh/7-award}
 \input{zh/5-academic-service}

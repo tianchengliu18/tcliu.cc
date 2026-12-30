@@ -1,180 +1,121 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import {
-  latestNews,
-  formatNewsDate,
-  newsTypeLabel,
-  type NewsItem,
-} from "@/content/news";
+import { latestNews, formatNewsDate, newsTypeLabel } from "@/content/news";
+import { researchAreas } from "@/content/research/areas";
+import { publications } from "@/content/publications";
+import { artworks } from "@/content/artworks";
+import { Icon } from "@/components/Icon";
 import EmailButton from "@/components/EmailButton";
 import { HomeSubscribeModal, SubscribeCard } from "@/components/Subscribe";
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-
   return <HomeContent locale={locale} />;
 }
 
 function HomeContent({ locale }: { locale: string }) {
-  const t = useTranslations("home");
-  const isZh = locale === "zh";
+  const t = useTranslations();
+  const zh = locale === "zh";
   const subscribeAction = process.env.NEWSLETTER_FORM_ACTION;
+  const topics = Object.fromEntries(
+    researchAreas.map(({ key, work }) => [work, t(`research.${key}.title`)])
+  );
+  const works = artworks.filter(work => topics[work.id]);
+  const papers = publications.filter(pub => ["brushu", "narrastone", "kai-shu-aesthetics"].includes(pub.slug));
 
   return (
-    <>
+    <div id="intro">
       {subscribeAction && <HomeSubscribeModal action={subscribeAction} />}
-      <div className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-        <div className="flex flex-col md:flex-row items-start gap-12">
-        {/* Text */}
-        <div className="flex-1 space-y-6">
-          <div>
-            <p className="text-base text-text-secondary mb-2">{t("greeting")}</p>
-            {/* Name: EN uses Cormorant Garamond, CN uses ShiMenSong */}
-            {isZh ? (
-              <h1
-                className="text-[2.75rem] md:text-[3.25rem] font-normal text-text-primary tracking-wide leading-tight"
-                style={{ fontFamily: "'ShiMenSong', serif" }}
-              >
-                刘天成
-              </h1>
-            ) : (
-              <h1
-                className="text-[2.75rem] md:text-[3.25rem] font-semibold text-text-primary tracking-tight leading-tight"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
-              >
-                Tiancheng LIU
-              </h1>
-            )}
-            <ul className="mt-3 space-y-1 text-[1.25rem] text-accent font-medium tracking-wide list-disc list-inside marker:text-accent/60">
-              <li>{isZh ? "计算艺术与文化" : "Computational Arts and Culture"}</li>
-              <li>{isZh ? "具身交互" : "Embodied Interaction"}</li>
-              <li>{isZh ? "创意 AI" : "Creative AI"}</li>
-            </ul>
+      <div className="home-doc">
+        <header className="profile">
+          <h1>{t("home.name")}</h1>
+          <p className="role-line">{t("home.roleLine")}</p>
+          <p>{t("home.bio")}</p>
+          <div className="profile-links">
+            <a href="mailto:tcliu767@connect.hkust-gz.edu.cn">{zh ? "邮箱" : "Email"}</a>
+            <Link href="/cv">{zh ? "简历" : "CV"}</Link>
+            <a href="https://scholar.google.com/citations?hl=en&user=lE2gOJsAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://github.com/tianchengliu18/" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
+        </header>
 
-          <p className="text-base text-text-primary font-medium leading-relaxed text-balance">
-            {t("roleLine")}
-          </p>
-
-          <p className="text-base text-text-secondary leading-relaxed">
-            {t("bio")}
-          </p>
-
-          {/* Social links */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            <EmailButton label="Email" email="tcliu767@connect.hkust-gz.edu.cn" />
-            <EmailButton label="Gmail" email="tianchengliu0108@gmail.com" />
-            <a
-              href="https://scholar.google.com/citations?hl=en&user=lE2gOJsAAAAJ"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-base px-3 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
-            >
-              Google Scholar
-            </a>
-            <a
-              href="https://github.com/tianchengliu18/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-base px-3 py-1.5 border border-border rounded-md text-text-secondary hover:text-accent hover:border-accent transition-colors"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        {/* Photo */}
-        <div className="shrink-0">
-          <div className="relative w-48 h-56 md:w-56 md:h-64 rounded-lg overflow-hidden border border-border-light bg-bg-secondary">
-            <Image
-              src="/images/photo.PNG"
-              alt={isZh ? "刘天成" : "Tiancheng LIU"}
-              fill
-              sizes="(min-width: 768px) 224px, 192px"
-              className="object-cover"
-              priority
-            />
-          </div>
-        </div>
-        </div>
-
-        {/* Latest news */}
-        <div className="mt-20">
-          {subscribeAction && <SubscribeCard action={subscribeAction} />}
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-[1.25rem] font-semibold text-text-primary">
-              {t("latest")}
-            </h2>
-            <Link
-              href="/news"
-              className="text-base text-text-tertiary hover:text-accent transition-colors"
-            >
-              {t("viewAll")} &rarr;
+        <section id="artwork" aria-labelledby="artwork-title">
+          <SectionHeading id="artwork" title={zh ? "精选作品" : "Selected work"} link={zh ? "全部作品" : "View all"} />
+          {works.map(work => (
+            <Link key={work.id} href={"/artwork/#" + work.id} className="work-row">
+              <Icon name="cv" size={17} />
+              <span>{work.title}</span>
+              <small>{topics[work.id]}</small>
+              <time>{work.year}</time>
             </Link>
-          </div>
+          ))}
+        </section>
 
-          <div className="space-y-4">
-            {latestNews(3).map((item) => (
-              <LatestCard key={item.id} item={item} locale={locale} />
-            ))}
+        <section id="publications" aria-labelledby="publications-title">
+          <SectionHeading id="publications" title={zh ? "代表论文" : "Selected publications"} link={zh ? "全部论文" : "View all"} />
+          {papers.map(pub => (
+            <article key={pub.id} className="paper-row">
+              <Icon name="cv" size={17} />
+              <Link href={"/publications/" + pub.slug}>{pub.title}</Link>
+              <div className="paper-meta">
+                <span>{pub.venueShort}</span>
+                {pub.pdfUrl && <a href={pub.pdfUrl} target="_blank" rel="noopener noreferrer">PDF</a>}
+                {pub.doi && <a href={"https://doi.org/" + pub.doi} target="_blank" rel="noopener noreferrer">DOI</a>}
+                {pub.bibtex && <Link href={"/publications/" + pub.slug + "/#bibtex"}>BibTeX</Link>}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section id="research" aria-labelledby="research-title">
+          <SectionHeading id="research" title={t("research.title")} link={zh ? "了解研究" : "Explore research"} />
+          {researchAreas.map(({ key }) => (
+            <details key={key}>
+              <summary>{t("research." + key + ".title")}</summary>
+              <p>{t("research." + key + ".description")}</p>
+            </details>
+          ))}
+        </section>
+
+        <section id="news" aria-labelledby="news-title">
+          <SectionHeading id="news" title={t("home.latest")} link={t("home.viewAll")} />
+          {latestNews(3).map(item => (
+            <article key={item.id} className="update-row">
+              <span>{formatNewsDate(item, locale)}</span>
+              <p><small>{newsTypeLabel(item.type, locale)}</small>{zh ? item.titleZh : item.titleEn}
+                {item.links?.map(link => link.external
+                  ? <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                  : <Link key={link.href} href={link.href}>{link.label}</Link>
+                )}
+              </p>
+            </article>
+          ))}
+          {subscribeAction && <SubscribeCard action={subscribeAction} />}
+        </section>
+        <section id="about" aria-labelledby="about-title">
+          <SectionHeading id="about" title={t("about.beyondTitle")} link={zh ? "个人简介" : "About Tiancheng"} />
+          <p>{t("about.beyond")}</p>
+        </section>
+        <section id="contact">
+          <h2>{t("about.connectTitle")}</h2>
+          <p>{t("about.connect")}</p>
+          <div className="profile-links">
+            <EmailButton label={zh ? "学校邮箱" : "University email"} email="tcliu767@connect.hkust-gz.edu.cn" />
+            <EmailButton label="Gmail" email="tianchengliu0108@gmail.com" />
           </div>
-        </div>
+        </section>
       </div>
-    </>
+    </div>
   );
 }
 
-function LatestCard({ item, locale }: { item: NewsItem; locale: string }) {
-  const isZh = locale === "zh";
-  const title = isZh ? item.titleZh : item.titleEn;
-  const dateLabel = formatNewsDate(item, locale);
-  const typeLabel = newsTypeLabel(item.type, locale);
-  const accent =
-    item.type === "paper"
-      ? "bg-accent/10 text-accent"
-      : "bg-accent-secondary/10 text-accent-secondary";
-
+function SectionHeading({ id, title, link }: { id: string; title: string; link: string }) {
   return (
-    <article className="p-5 border border-border-light rounded-lg bg-bg-card hover:shadow-sm transition-shadow">
-      <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-        <span className={`text-[13px] px-2 py-0.5 rounded ${accent}`}>
-          {typeLabel}
-        </span>
-        <span className="text-[13px] text-text-tertiary">{dateLabel}</span>
-      </div>
-      <p className="text-base text-text-primary leading-relaxed">{title}</p>
-      {item.links && item.links.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-3">
-          {item.links.map((link) =>
-            link.external ? (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[12px] px-2.5 py-0.5 border border-border rounded-full text-text-secondary hover:text-accent hover:border-accent transition-colors"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-[12px] px-2.5 py-0.5 border border-border rounded-full text-text-secondary hover:text-accent hover:border-accent transition-colors"
-              >
-                {link.label}
-              </Link>
-            ),
-          )}
-        </div>
-      )}
-    </article>
+    <div className="section-heading">
+      <h2 id={id + "-title"}>{title}</h2>
+      <Link href={"/" + id}>{link}</Link>
+    </div>
   );
 }

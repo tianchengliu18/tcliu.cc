@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { publications } from "@/content/publications";
 import PublicationItem from "@/components/PublicationItem";
@@ -18,6 +18,7 @@ const allTags = [
 
 export default function PublicationsPage() {
   const t = useTranslations("publications");
+  const zh = useLocale() === "zh";
   const [activeTag, setActiveTag] = useState("All");
   const [firstAuthorOnly, setFirstAuthorOnly] = useState(false);
 
@@ -33,43 +34,24 @@ export default function PublicationsPage() {
         {t("title")}
       </h1>
 
-      {/* Filter tags */}
-      <div className="flex flex-wrap gap-2 mb-10">
-        {allTags.map((tag) => (
-          <button
-            key={tag}
-            type="button"
-            aria-pressed={activeTag === tag}
-            onClick={() => setActiveTag(tag)}
-            className={`text-[13px] px-3 py-1.5 rounded-md border transition-colors ${
-              activeTag === tag
-                ? "bg-accent text-white border-accent"
-                : "border-border text-text-secondary hover:border-text-tertiary"
-            }`}
-          >
-            {tag === "All" ? t("allFilter") : tag}
-          </button>
-        ))}
-      </div>
-
-      {/* First-author filter */}
-      <div className="flex items-center gap-4 mb-6 text-[13px] text-text-tertiary">
-        <button
-          type="button"
-          aria-pressed={firstAuthorOnly}
-          onClick={() => setFirstAuthorOnly((previous) => !previous)}
-          className={`flex items-center gap-1.5 rounded-md border px-3 py-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-            firstAuthorOnly
-              ? "bg-accent text-white border-accent"
-              : "border-border text-text-secondary hover:border-accent hover:text-accent"
-          }`}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-4 border-b border-border-light text-sm">
+        <select
+          aria-label={zh ? "按主题筛选" : "Filter by topic"}
+          className="max-w-full cursor-pointer py-1 text-text-secondary"
+          value={activeTag}
+          onChange={event => setActiveTag(event.target.value)}
         >
-          <span
-            aria-hidden="true"
-            className={`w-2 h-2 rounded-full ${firstAuthorOnly ? "bg-white" : "bg-accent"}`}
-          />
+          {allTags.map(tag => (
+            <option key={tag} value={tag}>
+              {tag === "All" ? t("allFilter") : tag.replaceAll("-", " ")}
+            </option>
+          ))}
+        </select>
+        <label className="flex items-center gap-2 cursor-pointer text-text-secondary">
+          <input type="checkbox" checked={firstAuthorOnly} className="accent-current"
+            onChange={event => setFirstAuthorOnly(event.target.checked)} />
           {t("firstAuthor")}
-        </button>
+        </label>
       </div>
 
       {/* Publications list */}
