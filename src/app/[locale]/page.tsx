@@ -39,17 +39,18 @@ function HomeContent({ locale }: { locale: string }) {
             height={1254}
             preload
           />
-          <h1>{t("home.name")}</h1>
-          <p className="role-line">{t("home.roleLine")}</p>
-          <p>
-            {t.rich("home.bio", {
-              professor: (name) => (
-                <a className="text-link" href="https://kaishun-wu.github.io/">
-                  {name}
-                </a>
-              ),
-            })}
-          </p>
+          <div className="self-center space-y-3">
+            <h1>{t("home.name")}</h1>
+            <p>
+              {t.rich("home.bio", {
+                professor: (name) => (
+                  <a className="text-link" href="https://kaishun-wu.github.io/">
+                    {name}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
           <div className="col-span-full mt-3 space-y-3">
             <p>{t("home.background")}</p>
             <p>{t("home.interests")}</p>
