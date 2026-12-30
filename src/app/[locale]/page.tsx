@@ -44,7 +44,7 @@ function HomeContent({ locale }: { locale: string }) {
           <p>
             {t.rich("home.bio", {
               professor: (name) => (
-                <a className="text-link" href="https://www.hkust-gz.edu.cn/people/wu-kaishun/">
+                <a className="text-link" href="https://kaishun-wu.github.io/">
                   {name}
                 </a>
               ),
