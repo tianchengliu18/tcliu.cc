@@ -50,15 +50,13 @@ function HomeContent({ locale }: { locale: string }) {
           </div>
         </header>
 
-        <section id="artwork" aria-labelledby="artwork-title">
-          <SectionHeading id="artwork" title={zh ? "精选作品" : "Selected work"} link={zh ? "全部作品" : "View all"} />
-          {works.map(work => (
-            <Link key={work.id} href={"/artwork/#" + work.id} className="work-row">
-              <Icon name="cv" size={17} />
-              <span>{work.title}</span>
-              <small>{topics[work.id]}</small>
-              <time>{work.year}</time>
-            </Link>
+        <section id="research" aria-labelledby="research-title">
+          <SectionHeading id="research" title={t("research.title")} link={zh ? "了解研究" : "Explore research"} />
+          {researchAreas.map(({ key }) => (
+            <details key={key}>
+              <summary>{t("research." + key + ".title")}</summary>
+              <p>{t("research." + key + ".description")}</p>
+            </details>
           ))}
         </section>
 
@@ -78,13 +76,15 @@ function HomeContent({ locale }: { locale: string }) {
           ))}
         </section>
 
-        <section id="research" aria-labelledby="research-title">
-          <SectionHeading id="research" title={t("research.title")} link={zh ? "了解研究" : "Explore research"} />
-          {researchAreas.map(({ key }) => (
-            <details key={key}>
-              <summary>{t("research." + key + ".title")}</summary>
-              <p>{t("research." + key + ".description")}</p>
-            </details>
+        <section id="artwork" aria-labelledby="artwork-title">
+          <SectionHeading id="artwork" title={zh ? "精选作品" : "Selected work"} link={zh ? "全部作品" : "View all"} />
+          {works.map(work => (
+            <Link key={work.id} href={"/artwork/#" + work.id} className="work-row">
+              <Icon name="cv" size={17} />
+              <span>{work.title}</span>
+              <small>{topics[work.id]}</small>
+              <time>{work.year}</time>
+            </Link>
           ))}
         </section>
 
