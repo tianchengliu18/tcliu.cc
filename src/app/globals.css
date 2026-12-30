@@ -126,7 +126,7 @@ dialog::backdrop { background: #10101045; }
 }
 .profile-photo {
   grid-column: 2;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 3;
   width: 100%;
   height: auto;
   border-radius: 8px;

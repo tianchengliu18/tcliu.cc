@@ -41,7 +41,19 @@ function HomeContent({ locale }: { locale: string }) {
           />
           <h1>{t("home.name")}</h1>
           <p className="role-line">{t("home.roleLine")}</p>
-          <p>{t("home.bio")}</p>
+          <p>
+            {t.rich("home.bio", {
+              professor: (name) => (
+                <a className="text-link" href="https://www.hkust-gz.edu.cn/people/wu-kaishun/">
+                  {name}
+                </a>
+              ),
+            })}
+          </p>
+          <div className="col-span-full mt-3 space-y-3">
+            <p>{t("home.background")}</p>
+            <p>{t("home.interests")}</p>
+          </div>
           <div className="profile-links">
             <a href="mailto:tcliu767@connect.hkust-gz.edu.cn">{zh ? "邮箱" : "Email"}</a>
             <Link href="/cv">{zh ? "简历" : "CV"}</Link>
